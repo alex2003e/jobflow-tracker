@@ -1,0 +1,63 @@
+.page { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+.nav nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.nav nav a:not(:global(.btn)) { text-decoration: none; color: var(--mut); font-weight: 500; }
+.nav nav a:not(:global(.btn)):hover { color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -.01em; }
+.mark { width: 22px; height: 22px; border-radius: 6px; background:
+  linear-gradient(var(--s-post) 0 0) 0 0 / 6px 100% no-repeat,
+  linear-gradient(var(--s-prog) 0 0) 8px 0 / 6px 70% no-repeat,
+  linear-gradient(var(--s-rech) 0 0) 16px 0 / 6px 40% no-repeat; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 40px 0 72px; }
+.hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 0 0 20px; text-wrap: balance; }
+.lede { font-size: 18px; color: var(--mut); max-width: 52ch; margin: 0 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.section { padding: 64px 0; border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.15; margin: 0 0 28px; max-width: 26ch; }
+
+.pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+.pipeline li { counter-increment: step; padding: 0 22px 0 0; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.pipeline li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ink); color: var(--bg); font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.pipeline li:not(:last-child)::after { content: ""; position: absolute; top: 16px; left: 40px; right: 8px; height: 2px; background: var(--line); }
+.pipeline h3 { margin: 0; font-size: 18px; }
+.pipeline p { margin: 0; color: var(--mut); font-size: 15px; }
+.tech { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--signal); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.split p { max-width: 54ch; }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 16px; }
+.detail > header { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.detail > header div { display: grid; }
+.detail > header strong { font-size: 19px; }
+.badge { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: var(--s-prog);
+  background: color-mix(in oklab, var(--s-prog) 13%, transparent); white-space: nowrap; }
+.detail dl { margin: 0; display: grid; gap: 8px; }
+.detail dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
+.detail dt { color: var(--mut); font-size: 14px; }
+.detail dd { margin: 0; font-weight: 600; font-size: 15px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 8px; font-size: 14px; }
+.timeline b { display: inline-block; min-width: 56px; color: var(--signal); }
+.sampleNote { margin: 0; font-size: 12px; color: var(--mut); }
+
+.stack { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.stack dt { font-weight: 700; margin-bottom: 4px; }
+.stack dd { margin: 0; color: var(--mut); font-size: 15px; }
+
+.footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 14px; }
+
+@media (max-width: 960px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .pipeline li::after { display: none; }
+  .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .page { padding: 0 16px; }
+  .pipeline, .stack { grid-template-columns: minmax(0, 1fr); }
+  .detail dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nav nav { gap: 14px; }
+}

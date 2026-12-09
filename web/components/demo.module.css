@@ -1,0 +1,47 @@
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px;
+  box-shadow: 0 1px 0 var(--line), 0 24px 48px -28px rgb(18 21 28 / .35); }
+
+.inbox { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.inboxHead { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--line); }
+.inboxHead > span:first-child { white-space: nowrap; }
+.sync { text-align: right; color: var(--mut); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--s-post); animation: pulse 1.6s ease-in-out infinite; }
+.inbox ul { list-style: none; margin: 0; padding: 0; min-height: 132px; }
+.inbox li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "from kind" "subject kind"; gap: 0 10px;
+  padding: 7px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.inbox li:last-child { border-bottom: 0; }
+.from { grid-area: from; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subject { grid-area: subject; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kind { grid-area: kind; align-self: center; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--col); white-space: nowrap; }
+.kindPending { color: var(--mut); font-weight: 500; }
+.newMail { animation: slideIn .45s ease-out; background: color-mix(in oklab, var(--signal) 7%, transparent); }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.col { background: var(--col); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 196px; }
+.colHead { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; color: var(--mut); padding: 0 2px; }
+.colHead b { color: var(--ink); }
+.col[data-col="POSTULADO"] { --c: var(--s-post); }
+.col[data-col="EN_PROGRESO"] { --c: var(--s-prog); }
+.col[data-col="ACCION_PENDIENTE"] { --c: var(--s-accion); }
+.col[data-col="RECHAZADO"] { --c: var(--s-rech); }
+.card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 8px; padding: 7px 8px; display: grid; gap: 1px;
+  transition: box-shadow .3s, transform .3s; }
+.cardTop { display: flex; justify-content: space-between; gap: 6px; }
+.company { font-weight: 700; font-size: 12.5px; line-height: 1.25; }
+.match { font-size: 12px; font-weight: 700; color: var(--mut); }
+.role { font-size: 11.5px; color: var(--mut); }
+.hot { box-shadow: 0 0 0 2px var(--signal); }
+.arrived { animation: arrive .6s cubic-bezier(.2, .8, .3, 1.2); box-shadow: 0 0 0 2px var(--c); }
+
+.log { display: grid; gap: 2px; font-size: 13px; min-height: 60px; border-top: 1px solid var(--line); padding-top: 10px; }
+.log span:first-child { font-weight: 600; }
+.sample { margin: 0; font-size: 12px; color: var(--mut); }
+
+@keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes arrive { 0% { transform: scale(.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes pulse { 50% { opacity: .25; } }
+
+@media (max-width: 560px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col { min-height: 120px; }
+}

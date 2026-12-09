@@ -1,0 +1,17 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+target/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secretos y datos personales: nunca al repo
+.env
+.env.*
+!.env.example
+scripts/seed.json
+
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,37 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: jobflow-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/jobflow}
+    username: ${DATABASE_USER:jobflow}
+    password: ${DATABASE_PASSWORD:jobflow}
+    hikari:
+      maximum-pool-size: 3
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+jobflow:
+  api-key: ${API_KEY:}
+  gmail:
+    client-id: ${GMAIL_CLIENT_ID:}
+    client-secret: ${GMAIL_CLIENT_SECRET:}
+    refresh-token: ${GMAIL_REFRESH_TOKEN:}
+    query: ${GMAIL_QUERY:}
+    max-messages: ${GMAIL_MAX_MESSAGES:60}

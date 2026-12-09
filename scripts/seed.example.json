@@ -1,0 +1,5 @@
+[
+ {"company":"Acme Pagos","role":"Backend Node.js","source":"Computrabajo","offerUrl":"https://example.com/oferta/1","location":"Remoto Colombia","salary":"$5.000.000","matchScore":86,"matchNotes":"Node, NestJS, AWS Lambda, PostgreSQL","status":"POSTULADO","cvSent":"CV_Backend.pdf","appliedAt":"2026-12-01","nextAction":"Esperar respuesta","notAppliedReason":null,"emailMatchers":"acme,acmepagos"},
+ {"company":"Nodo Logística","role":"Python Developer","source":"Get on Board","offerUrl":"https://example.com/oferta/2","location":"Medellín","salary":null,"matchScore":78,"matchNotes":"Python, FastAPI, Docker","status":"POR_POSTULAR","cvSent":null,"appliedAt":null,"nextAction":"Postular con CV Backend","notAppliedReason":"Pide inglés B2","emailMatchers":"nodo"},
+ {"company":"Ruta Verde","role":"NestJS Developer","source":"Indeed","offerUrl":null,"location":"Híbrido Medellín","salary":null,"matchScore":81,"matchNotes":"NestJS, TypeScript","status":"ACCION_PENDIENTE","cvSent":null,"appliedAt":null,"nextAction":"Confirmar correo del portal","notAppliedReason":"El portal pide confirmar el correo","emailMatchers":"ruta verde,rutaverde"}
+]

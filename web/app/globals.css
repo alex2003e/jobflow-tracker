@@ -1,0 +1,32 @@
+/* Paleta: escritorio de clasificación de correo. Fondo frío, tinta casi negra, azul señal para lo activo;
+   cada estado tiene su color funcional y nada más lleva color. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f7, #0f1217);
+  --panel: light-dark(#ffffff, #171b22);
+  --col: light-dark(#eceef2, #13171d);
+  --ink: light-dark(#12151c, #e9ecf1);
+  --mut: light-dark(#5b6472, #97a1b0);
+  --line: light-dark(#dde1e7, #262c36);
+  --signal: light-dark(#3651e8, #7d8cff);
+  --s-por: light-dark(#64748b, #94a3b8);
+  --s-accion: light-dark(#c27a12, #f2b85a);
+  --s-post: light-dark(#3651e8, #7d8cff);
+  --s-prog: light-dark(#7446d6, #b199ff);
+  --s-rech: light-dark(#c8413c, #ff8a84);
+  --s-desc: light-dark(#8a93a0, #6b7482);
+  --radius: 10px;
+  font-family: "Schibsted Grotesk Variable", system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.55; overflow-x: clip; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.muted { color: var(--mut); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
